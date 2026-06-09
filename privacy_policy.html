@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nash â€” Privacy Policy</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; padding: 0; background: #ffffff; color: #111111; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #e5e5e5; padding-bottom: 4px; }
+  h3 { font-size: 16px; margin-top: 20px; }
+  p, li { color: #222222; }
+  code { background: #f3f3f3; padding: 1px 4px; border-radius: 3px; font-size: 14px; }
+  .meta { color: #555; font-size: 14px; margin-top: 0; }
+  .callout {
+    background: #f7f9fc;
+    border-left: 4px solid #2b6cb0;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+  }
+  footer { margin-top: 48px; font-size: 13px; color: #666; border-top: 1px solid #e5e5e5; padding-top: 16px; }
+  a { color: #2b6cb0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Nash â€” Privacy Policy</h1>
+<p class="meta"><strong>Effective Date:</strong> June 8, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> June 8, 2026</p>
+
+<div class="callout">
+<strong>Plain-language summary:</strong> Nash is a personal desktop application built for and used by a single individual (the developer, N.A.S.H Vision Works LLC). It runs locally on one Windows machine. Nash connects to YouTube only to manage three YouTube channels owned by that same individual. Nash does not have other users, does not sell data, does not run ads, does not embed third-party analytics, and does not share YouTube data with anyone.
+</div>
+
+<h2>1. Who This Policy Covers</h2>
+<p>This Privacy Policy describes how the Nash desktop application ("Nash," "the app," "we") handles information when it is used by its sole authorized operator, N.A.S.H Vision Works LLC ("the User"), to manage the User's own Google account and YouTube channels.</p>
+<p>Nash is not distributed to the public. It is not offered as a service to third parties. There is no sign-up flow, no customer database, and no shared infrastructure. Nash is a single-user, local-first application installed on one Windows 11 machine owned by the User.</p>
+
+<h2>2. Operator and Contact</h2>
+<p>Application operator and data controller:</p>
+<ul>
+  <li><strong>Name:</strong> N.A.S.H Vision Works LLC</li>
+  <li><strong>Business name (if applicable):</strong> N.A.S.H Vision Works LLC</li>
+  <li><strong>Jurisdiction:</strong> Georgia, United States</li>
+  <li><strong>Contact email for privacy requests:</strong> studio@nashvisionworks.com</li>
+</ul>
+
+<h2>3. Information Nash Accesses</h2>
+<p>Nash accesses the following categories of information from the User's own Google / YouTube account through Google OAuth 2.0. Nash does not access any third party's data.</p>
+
+<h3>3.1 OAuth Tokens</h3>
+<p>When the User authorizes Nash, Google returns an OAuth access token and refresh token. These tokens are stored as plain JSON files inside the User's local user profile on the User's Windows machine (for example, <code>backend/youtube_token.json</code> and per-channel files under <code>D:\Nash_Memory\&lt;channel&gt;\token.json</code>). Tokens never leave the local machine and are never transmitted to any server operated by Nash.</p>
+
+<h3>3.2 Channel Metadata (scope: <code>youtube.readonly</code> and <code>youtube</code>)</h3>
+<p>Nash reads channel snippet and branding settings for the User's three brand channels (Nash Sleep Sanctuary, NashMotivate, NashUnplugged) via <code>channels().list(part='snippet,brandingSettings', mine=True)</code>. The <code>mine=True</code> parameter guarantees that only channels owned by the authenticated User are returned.</p>
+
+<h3>3.3 Video Performance Metrics (scope: <code>youtube.readonly</code>)</h3>
+<p>Nash retrieves public statistics for the User's own videos and channels: subscriber count, view count, video count, per-video views, likes, comments, and duration. These are pulled through <code>channels().list()</code>, <code>videos().list()</code>, and <code>search().list()</code> calls scoped to the User's channels.</p>
+
+<h3>3.4 Upload Metadata (scopes: <code>youtube.upload</code> and <code>youtube</code>)</h3>
+<p>When the User approves a video for upload, Nash sends the video file plus snippet metadata (title, description, tags, category, default language) and status metadata (privacy status, made-for-kids flag) to the YouTube Data API via <code>videos().insert()</code>. Nash also writes channel branding (banners, descriptions, playlists, custom thumbnails) to the User's own channels.</p>
+
+<h3>3.5 No Other Data</h3>
+<p>Nash does not access Gmail, Drive content beyond what the User explicitly imports, contacts, location data, advertising identifiers, or any data belonging to viewers of the User's channels (no viewer PII, no comment author records, no analytics on other people).</p>
+
+<h2>4. How Nash Uses This Information</h2>
+<ul>
+  <li><strong>Read scopes</strong> power a local analytics dashboard that helps the User monitor performance of his own channels.</li>
+  <li><strong>Write scopes</strong> are used only after the User explicitly approves a piece of content through Nash's local approval queue. Uploads default to <code>private</code> visibility and only become public when the User flips the toggle.</li>
+  <li><strong>Branding scopes</strong> are used to polish the User's own channel descriptions, banners, thumbnails, and playlists.</li>
+</ul>
+<p>Nash never uses YouTube data for advertising, profiling viewers, training third-party models, or any purpose unrelated to operating the User's own channels.</p>
+
+<h2>5. Storage, Security, and Retention</h2>
+<p>All Nash data â€” OAuth tokens, cached metadata, analytics snapshots, generated media â€” is stored on the User's local Windows machine inside the User's own filesystem (<code>D:\Nash_Memory\</code>, <code>D:\Nash_Content\</code>, and the project directory). Nash does not operate any cloud database, customer backend, or shared storage bucket.</p>
+<p>The machine is protected by Windows account authentication, full-disk encryption at the User's discretion, and physical possession by the User. Tokens can be revoked at any time at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>, which immediately and permanently disables Nash's access.</p>
+<p>Nash retains analytics snapshots indefinitely on the local disk because they belong to the User. The User may delete them at any time by removing the relevant files.</p>
+
+<h2>6. Data Sharing</h2>
+<p>Nash does <strong>not</strong> share YouTube data with any third party. Specifically:</p>
+<ul>
+  <li>No ad networks, no ad-tracking pixels, no advertising identifiers.</li>
+  <li>No third-party analytics (no Google Analytics, no Segment, no Mixpanel, no Sentry telemetry on YouTube data).</li>
+  <li>No data brokers, no resale, no licensing of data.</li>
+  <li>No training of public AI models on the User's YouTube data. Local AI fallbacks (Ollama) run on the same machine and do not transmit YouTube payloads off-device.</li>
+  <li>Cloud AI providers used by Nash for general text/voice tasks (Google Gemini, Anthropic, OpenAI, Groq, OpenRouter) are not given raw YouTube channel data, tokens, or analytics. Only the User's explicitly typed or spoken prompts may transit those APIs under each provider's own terms.</li>
+</ul>
+
+<h2>7. Compliance with Google API Services User Data Policy</h2>
+<p>Nash's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. YouTube data is used only to provide and improve user-facing features for the single authenticated User, is not transferred to others except as needed for that purpose, is not used for advertising, and is never read by humans other than the User except as required by law.</p>
+
+<h2>8. Your Rights (GDPR)</h2>
+<p>Although Nash is a single-user application and does not process other people's personal data, the User retains full rights under the EU General Data Protection Regulation with respect to his own data, including the right to access, rectify, erase, restrict processing, port data, and withdraw consent. Requests may be sent to studio@nashvisionworks.com.</p>
+
+<h2>9. Your Rights (CCPA / CPRA)</h2>
+<p>Under the California Consumer Privacy Act and California Privacy Rights Act, California residents have the right to know what personal information is collected, the right to delete, the right to correct, and the right to opt out of sale or sharing. Nash does not sell or share personal information for cross-context behavioral advertising. The User may exercise applicable rights by contacting studio@nashvisionworks.com.</p>
+
+<h2>10. Children</h2>
+<p>Nash is not directed to children under 13 (or 16 in the EEA). Nash does not knowingly collect data from children. The application's sole operator is an adult.</p>
+
+<h2>11. Changes to This Policy</h2>
+<p>This Privacy Policy may be updated to reflect changes in Nash's behavior or applicable law. The Effective Date at the top of this document will be updated when changes are made. The current version is always available at the public URL where Google's verification team accesses it.</p>
+
+<h2>12. Contact</h2>
+<p>Questions, data subject requests, or security disclosures: <strong>studio@nashvisionworks.com</strong> (operator: N.A.S.H Vision Works LLC, jurisdiction: Georgia, United States).</p>
+
+<footer>
+&copy; 2026 N.A.S.H Vision Works LLC / N.A.S.H Vision Works LLC. Nash is a personal, single-user desktop application. This document is published for Google OAuth verification and transparency.
+</footer>
+
+</main>
+</body>
+</html>
